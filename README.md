@@ -1,8 +1,8 @@
 # 🇺🇿 O'zbekiston Mehnat Bozori Tahlil Tizimi
 
-Ushbu loyiha O'zbekistondagi ish bozorini (vakansiyalarni) tahlil qilish uchun Python dasturlash tilida yozilgan maxsus tizimdir. Tizim **OLX.uz**, **HH.uz** (HeadHunter) va **Rabota.uz** saytlaridagi ish e'lonlarini to'playdi, ularni tahlil qiladi va natijalarni chiroyli, interaktiv Dashboard (Veb-sahifa) orqali vizual ko'rinishda taqdim etadi.
+Ushbu loyiha O'zbekistondagi ish bozorini (vakansiyalarni) tahlil qilish uchun Python dasturlash tilida yozilgan maxsus tizimdir. Tizim **OLX.uz**, **HH.uz** (HeadHunter) va **Rabota.uz** saytlaridagi[...]
 
-Zamonaviy brauzerlarning xavfsizlik qoidalariga ko'ra (CORS siyosati), kompyuterdagi static HTML sahifalar JSON ma'lumotlarini serverisiz o'qiy olmaydi. Ushbu muammoni hal qilish uchun Python skriptimiz ichiga **avtomatlashtirilgan mahalliy veb-server (localhost)** o'rnatilgan.
+Zamonaviy brauzerlarning xavfsizlik qoidalariga ko'ra (CORS siyosati), kompyuterdagi static HTML sahifalar JSON ma'lumotlarini serverisiz o'qiy olmaydi. Ushbu muammoni hal qilish uchun Python skrip[...]
 
 ---
 
@@ -19,29 +19,38 @@ Loyihani kompyuteringizda ishga tushirish uchun sizga faqat **Python** dasturi k
 
 ## 🚀 Loyihani ishga tushirish (Bosqichma-bosqich)
 
-Loyihani Github orqali terminalda klonlashingiz yoki to'g'ridan-to'g'ri yuklab olishingiz mumkin. Klonlash uchun:
+### 1-qadam: Loyiha kodini yuklab olish va terminalda ochish
+
+Loyihani ikki usul bilan yuklab olishingiz mumkin:
+
+**Usul A: Git terminali orqali (tavsiya etiladi)**
+```bash
+git clone https://github.com/SolijonSolayev/uzbekistan-labor-market.git
+cd uzbekistan-labor-market
 ```
-https://github.com/SolijonSolayev/uzbekistan-labor-market.git
-```
 
-### 1-qadam: Loyiha papkasini ochish
-1. `Win + E` tugmalarini bosing.
-2. Tepada joylashgan manzil satriga yuqoridagi yo'lni nusxalab joylashtiring va `Enter` bosing.
+**Usul B: ZIP faylini to'g'ridan-to'g'ri yuklab olish**
+1. GitHub repozitoriya sahifasiga o'ting
+2. Verdashboard-da "Code" (yeşil tugma) → "Download ZIP" ni bosing
+3. Yuklab olingan faylni o'zing xohlagan joyga ajrating
+4. Terminal/CMD-ni ochib, loyiha papkasiga o'ting:
+   ```bash
+   cd path/to/uzbekistan-labor-market
+   ```
 
-### 2-qadam: Terminal yoki CMD-ni ochish
-Loyiha papkasi ochiq turganda:
-1. Explorer-ning yuqori qismidagi manzil satriga shunchaki `cmd` deb yozib `Enter` bosing.
-2. Qora rangli buyruqlar paneli (Command Prompt) ochiladi.
+### 2-qadam: Kerakli kutubxonalarni o'rnatish
 
-### 3-qadam: Kerakli kutubxonalarni o'rnatish
-Terminalga quyidagi buyruqni yozing va `Enter` ni bosing (faqat birinchi marta):
+Terminalda (loyiha papkasida) quyidagi buyruqni kiriting:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4-qadam: Tizimni va Veb-serverni ishga tushirish
-Kutubxonalar o'rnatilgach, quyidagi buyruqni yozib `Enter` ni bosing:
+**Muhim**: Ushbu buyruqni faqat **birinchi marta** ishga tushurayotganda yozing. U barcha kerakli kutubxonalarni avtomatik ravishda o'rnatadi.
+
+### 3-qadam: Tizimni ishga tushirish
+
+Kutubxonalar o'rnatilgach, terminalda quyidagi buyruqni yozing:
 
 ```bash
 python main.py
