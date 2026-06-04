@@ -19,8 +19,10 @@ Loyihani kompyuteringizda ishga tushirish uchun sizga faqat **Python** dasturi k
 
 ## 🚀 Loyihani ishga tushirish (Bosqichma-bosqich)
 
-Loyiha fayllari kompyuteringizda quyidagi manzilda joylashgan:
-`C:\Users\solij\.gemini\antigravity\scratch\uzbekistan-labor-market`
+Loyihani Github orqali terminalda klonlashingiz yoki to'g'ridan-to'g'ri yuklab olishingiz mumkin. Klonlash uchun:
+```
+https://github.com/SolijonSolayev/uzbekistan-labor-market.git
+```
 
 ### 1-qadam: Loyiha papkasini ochish
 1. `Win + E` tugmalarini bosing.
