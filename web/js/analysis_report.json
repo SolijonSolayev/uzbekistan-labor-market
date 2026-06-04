@@ -1,0 +1,272 @@
+{
+  "total_jobs": 1399,
+  "sources": {
+    "Rabota.uz": 1399
+  },
+  "salary_stats": {
+    "min": 3000000.0,
+    "max": 65000000.0,
+    "avg": 11113072.52,
+    "total_with_salary": 1048
+  },
+  "top_skills": [
+    {
+      "skill": "Russian",
+      "count": 971
+    },
+    {
+      "skill": "English",
+      "count": 657
+    },
+    {
+      "skill": "Excel",
+      "count": 536
+    },
+    {
+      "skill": "Manager",
+      "count": 418
+    },
+    {
+      "skill": "SQL",
+      "count": 343
+    },
+    {
+      "skill": "Git",
+      "count": 231
+    },
+    {
+      "skill": "Haydovchi",
+      "count": 170
+    },
+    {
+      "skill": "Buxgalteriya",
+      "count": 165
+    },
+    {
+      "skill": "Photoshop",
+      "count": 156
+    },
+    {
+      "skill": "AutoCAD",
+      "count": 154
+    },
+    {
+      "skill": "Python",
+      "count": 117
+    },
+    {
+      "skill": "Savdo",
+      "count": 113
+    },
+    {
+      "skill": "1C",
+      "count": 96
+    },
+    {
+      "skill": "JavaScript",
+      "count": 78
+    },
+    {
+      "skill": "React",
+      "count": 78
+    }
+  ],
+  "hard_skills": [
+    {
+      "skill": "Excel",
+      "count": 536
+    },
+    {
+      "skill": "SQL",
+      "count": 343
+    },
+    {
+      "skill": "Git",
+      "count": 231
+    },
+    {
+      "skill": "Buxgalteriya",
+      "count": 165
+    },
+    {
+      "skill": "Photoshop",
+      "count": 156
+    },
+    {
+      "skill": "AutoCAD",
+      "count": 154
+    },
+    {
+      "skill": "Python",
+      "count": 117
+    },
+    {
+      "skill": "1C",
+      "count": 96
+    },
+    {
+      "skill": "JavaScript",
+      "count": 78
+    },
+    {
+      "skill": "React",
+      "count": 78
+    }
+  ],
+  "soft_skills": [
+    {
+      "skill": "Russian",
+      "count": 971
+    },
+    {
+      "skill": "English",
+      "count": 657
+    },
+    {
+      "skill": "Manager",
+      "count": 418
+    },
+    {
+      "skill": "Haydovchi",
+      "count": 170
+    },
+    {
+      "skill": "Savdo",
+      "count": 113
+    }
+  ],
+  "locations": [
+    {
+      "location": "Toshkent",
+      "count": 823
+    },
+    {
+      "location": "Samarqand",
+      "count": 136
+    },
+    {
+      "location": "Farg'ona",
+      "count": 86
+    },
+    {
+      "location": "Buxoro",
+      "count": 75
+    },
+    {
+      "location": "Namangan",
+      "count": 74
+    },
+    {
+      "location": "Andijon",
+      "count": 65
+    },
+    {
+      "location": "Qarshi",
+      "count": 49
+    },
+    {
+      "location": "Nukus",
+      "count": 35
+    },
+    {
+      "location": "Jizzax",
+      "count": 28
+    },
+    {
+      "location": "Navoiy",
+      "count": 28
+    }
+  ],
+  "experience_distribution": [
+    {
+      "level": "Middle",
+      "count": 1216
+    },
+    {
+      "level": "Junior",
+      "count": 82
+    },
+    {
+      "level": "Lead / Boshliq",
+      "count": 72
+    },
+    {
+      "level": "Senior",
+      "count": 29
+    }
+  ],
+  "categories": [
+    {
+      "category": "Transport",
+      "count": 249,
+      "avg_salary": 6505681.82
+    },
+    {
+      "category": "Savdo / Marketing",
+      "count": 247,
+      "avg_salary": 6539062.5
+    },
+    {
+      "category": "IT / Texnologiya",
+      "count": 236,
+      "avg_salary": 20825842.7
+    },
+    {
+      "category": "Qurilish",
+      "count": 223,
+      "avg_salary": 6579268.29
+    },
+    {
+      "category": "Boshqaruv",
+      "count": 222,
+      "avg_salary": 17151785.71
+    },
+    {
+      "category": "Moliya / Buxgalteriya",
+      "count": 222,
+      "avg_salary": 9285294.12
+    }
+  ],
+  "top_companies": [
+    {
+      "company": "makro",
+      "count": 67
+    },
+    {
+      "company": "Artel",
+      "count": 67
+    },
+    {
+      "company": "Mobiuz",
+      "count": 66
+    },
+    {
+      "company": "Elmakon",
+      "count": 61
+    },
+    {
+      "company": "Anorbank",
+      "count": 61
+    },
+    {
+      "company": "Mediapark",
+      "count": 58
+    },
+    {
+      "company": "EPAM Systems",
+      "count": 58
+    },
+    {
+      "company": "Texnomart",
+      "count": 55
+    },
+    {
+      "company": "Coca-Cola ICHB",
+      "count": 55
+    },
+    {
+      "company": "Exadel",
+      "count": 55
+    }
+  ]
+}

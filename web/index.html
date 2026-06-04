@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O'zbekiston Mehnat Bozori Tahlil Tizimi</title>
+    <meta name="description" content="Uzbekistan labor market analysis dashboard - scrapers, SQLite database, statistics, and top demanded skills.">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo-section">
+                <h1>O'zbekiston Mehnat Bozori Tahlili</h1>
+                <p>OLX, HH va Rabota saytlari ma'lumotlari bazasi (SQLite va Plotly.js)</p>
+            </div>
+            <div class="update-badge" id="update-status">
+                Localhost Server (SQLite)
+            </div>
+        </header>
+
+        <!-- Statistika kartalari -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Jami ish o'rinlari (Bazada)</div>
+                <div class="stat-value" id="total-jobs-val">0</div>
+                <div class="stat-sub">SQLite ma'lumotlar bazasida saqlangan</div>
+            </div>
+            <div class="stat-card teal">
+                <div class="stat-label">O'rtacha oylik maosh</div>
+                <div class="stat-value" id="avg-salary-val">0 UZS</div>
+                <div class="stat-sub">Maoshi yozilgan e'lonlar bo'yicha</div>
+            </div>
+            <div class="stat-card purple">
+                <div class="stat-label">Qamrab olingan hududlar</div>
+                <div class="stat-value" id="total-locations-val">0</div>
+                <div class="stat-sub">O'zbekiston shaharlari bo'yicha</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Eng ko'p so'ralgan ko'nikma</div>
+                <div class="stat-value" id="top-skill-val" style="color: #60a5fa;">-</div>
+                <div class="stat-sub">Top-1 talab etilgan ko'nikma</div>
+            </div>
+        </div>
+
+        <!-- Vizualizatsiya grafikalari -->
+        <div class="charts-section">
+            <div class="chart-card">
+                <h3>📈 Eng ko'p talab qilinadigan ko'nikmalar (Top 15)</h3>
+                <div class="chart-iframe-wrapper">
+                    <iframe src="charts/top_skills.html" title="Top Ko'nikmalar"></iframe>
+                </div>
+            </div>
+            <div class="chart-card">
+                <h3>📍 Shaharlar bo'yicha ish o'rinlari taqsimoti</h3>
+                <div class="chart-iframe-wrapper">
+                    <iframe src="charts/locations.html" title="Shaharlar taqsimoti"></iframe>
+                </div>
+            </div>
+            <div class="chart-card">
+                <h3>💼 Sohalar bo'yicha vakansiyalar soni</h3>
+                <div class="chart-iframe-wrapper">
+                    <iframe src="charts/categories.html" title="Kategoriyalar taqsimoti"></iframe>
+                </div>
+            </div>
+            <div class="chart-card">
+                <h3>💰 Sohalar bo'yicha o'rtacha maoshlar</h3>
+                <div class="chart-iframe-wrapper">
+                    <iframe src="charts/salaries.html" title="O'rtacha maoshlar"></iframe>
+                </div>
+            </div>
+            <!-- Yangi grafiklar -->
+            <div class="chart-card">
+                <h3>🎓 Talab etiladigan tajriba darajasi</h3>
+                <div class="chart-iframe-wrapper">
+                    <iframe src="charts/experience.html" title="Tajriba taqsimoti"></iframe>
+                </div>
+            </div>
+            <div class="chart-card">
+                <h3>🏢 Eng faol ish beruvchi kompaniyalar</h3>
+                <div class="chart-iframe-wrapper">
+                    <iframe src="charts/companies.html" title="Kompaniyalar taqsimoti"></iframe>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filtrlash va Qidiruv bo'limi -->
+        <div class="jobs-section">
+            <div class="section-title">
+                <h2>🔍 Ish e'lonlari ma'lumotlar bazasi</h2>
+                <div class="action-buttons">
+                    <button class="btn btn-secondary" id="btn-export-json">💾 JSON yuklash</button>
+                    <button class="btn" id="btn-export-csv">📊 CSV eksport qilish</button>
+                </div>
+            </div>
+
+            <!-- Filtrlar paneli -->
+            <div class="filters-bar">
+                <div class="filter-group">
+                    <label for="search-input">Qidiruv</label>
+                    <input type="text" id="search-input" class="filter-control" placeholder="Lavozim, kompaniya, ko'nikma...">
+                </div>
+                <div class="filter-group">
+                    <label for="filter-category">Soha (Kategoriya)</label>
+                    <select id="filter-category" class="filter-control">
+                        <option value="">Barchasi</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filter-location">Shahar (Joylashuv)</label>
+                    <select id="filter-location" class="filter-control">
+                        <option value="">Barchasi</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filter-experience">Tajriba darajasi</label>
+                    <select id="filter-experience" class="filter-control">
+                        <option value="">Barchasi</option>
+                        <option value="Junior">Junior (Boshlovchi)</option>
+                        <option value="Middle">Middle (O'rta)</option>
+                        <option value="Senior">Senior (Katta)</option>
+                        <option value="Lead / Boshliq">Lead / Boshliq</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filter-source">Manba</label>
+                    <select id="filter-source" class="filter-control">
+                        <option value="">Barchasi</option>
+                        <option value="OLX.uz">OLX.uz</option>
+                        <option value="HH.uz">HH.uz</option>
+                        <option value="Rabota.uz">Rabota.uz</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filter-salary">Maosh filtri</label>
+                    <select id="filter-salary" class="filter-control">
+                        <option value="">Barchasi</option>
+                        <option value="has_salary">Maoshi ko'rsatilganlar</option>
+                        <option value="high_salary">15 mln UZS dan yuqori</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Vakansiyalar Jadvali -->
+            <div class="jobs-table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Lavozim</th>
+                            <th>Kompaniya</th>
+                            <th>Joylashuv</th>
+                            <th>Manba</th>
+                            <th>Maosh</th>
+                            <th>Ko'nikmalar</th>
+                        </tr>
+                    </thead>
+                    <tbody id="jobs-tbody">
+                        <tr>
+                            <td colspan="6" class="no-jobs-msg">Yuklanmoqda...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Paginatsiya -->
+            <div class="pagination">
+                <div class="pagination-info" id="page-info">Ko'rsatilmoqda 0-0 / Jami 0 ta e'lon</div>
+                <div class="pagination-controls">
+                    <button class="btn btn-secondary" id="btn-prev" disabled>Avvalgi</button>
+                    <button class="btn" id="btn-next" disabled>Keyingi</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- UI Mantiq Scripti -->
+    <script src="js/app.js"></script>
+</body>
+</html>
